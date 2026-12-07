@@ -32,19 +32,35 @@
         <a href="#live">Live Twitch</a>
         <a href="#plataformas">Redes</a>
         <a href="#videos">Vídeos</a>
+        <a href="#agenda">Agenda</a>
         <a href="#sobre">Sobre</a>
       </nav>
 
-      <a href="https://www.twitch.tv/lukeingame18" target="_blank" rel="noopener noreferrer" class="btn btn-twitch-sm">
-        <span class="live-dot"></span>
-        Acompanhar Live
-      </a>
+      <div class="nav-actions">
+        <a href="https://www.twitch.tv/lukeingame18" target="_blank" rel="noopener noreferrer" class="btn btn-twitch-sm">
+          <span class="live-dot"></span>
+          <span>Acompanhar Live</span>
+        </a>
+        <button id="btn-menu" class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
+
+    <!-- Mobile Menu Drawer -->
+    <nav id="mobile-menu" class="mobile-menu hidden" aria-label="Menu mobile">
+      <a href="#live" class="mobile-link">Live Twitch</a>
+      <a href="#plataformas" class="mobile-link">Todas as Redes</a>
+      <a href="#videos" class="mobile-link">Vídeos &amp; Shorts</a>
+      <a href="#agenda" class="mobile-link">Agenda &amp; Discord</a>
+      <a href="#sobre" class="mobile-link">Sobre o Canal</a>
+    </nav>
   </header>
 
   <main id="topo">
-    <!-- Hero Section -->
+    <!-- Hero Section com Profundidade Vice Night -->
     <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="status-pill">
@@ -118,12 +134,11 @@
 
         <div class="twitch-stage" id="twitch-stage">
           <div class="player-frame" id="twitch-player-container">
-            <!-- Fallback elegante com a arte oficial de Canal Offline quando aberto localmente ou antes de conectar -->
             <div class="offline-preview" id="twitch-offline-preview">
               <img src="assets/twitch-offline.svg" alt="Banner Oficial Canal Offline Luke In Game 18" class="offline-img" />
               <div class="offline-overlay">
                 <button id="btn-play-overlay" class="play-cta" type="button" aria-label="Carregar transmissão da Twitch">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                   <span>Carregar Player da Twitch</span>
                 </button>
                 <p class="overlay-hint" id="twitch-env-hint">
@@ -144,7 +159,7 @@
       </div>
     </section>
 
-    <!-- Hub de Plataformas (5 Redes) -->
+    <!-- Hub de Plataformas com Hierarquia Visual (2 Principais + 3 Secundárias) -->
     <section id="plataformas" class="section">
       <div class="container">
         <div class="section-header">
@@ -155,31 +170,41 @@
           <span class="handle-chip">@lukeingame18</span>
         </div>
 
-        <div class="platforms-grid">
-          <a href="https://www.twitch.tv/lukeingame18" target="_blank" rel="noopener noreferrer" class="platform-card card-twitch">
-            <div class="platform-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 2H21V15L16 20H11L7 23V20H3V2Z"/><line x1="10" y1="7" x2="10" y2="12"/><line x1="15" y1="7" x2="15" y2="12"/></svg>
+        <!-- Canais Principais (Destaque) -->
+        <div class="platforms-featured">
+          <a href="https://www.twitch.tv/lukeingame18" target="_blank" rel="noopener noreferrer" class="platform-card platform-featured card-twitch">
+            <div class="platform-top-row">
+              <div class="platform-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 2H21V15L16 20H11L7 23V20H3V2Z"/><line x1="10" y1="7" x2="10" y2="12"/><line x1="15" y1="7" x2="15" y2="12"/></svg>
+              </div>
+              <span class="featured-pill pill-twitch"><span class="live-dot"></span> CANAL PRINCIPAL • LIVES</span>
             </div>
             <div class="platform-info">
               <h3>Twitch</h3>
               <p class="platform-handle">twitch.tv/lukeingame18</p>
-              <p class="platform-desc">Lives de GTA VI, exploração em Vice City e muita resenha ao vivo com o chat.</p>
+              <p class="platform-desc">Lives de GTA VI, exploração em Vice City, missões em tempo real e muita resenha ao vivo com o chat.</p>
             </div>
             <span class="platform-cta">Entrar na Live →</span>
           </a>
 
-          <a href="https://www.youtube.com/@LukeInGame18" target="_blank" rel="noopener noreferrer" class="platform-card card-youtube">
-            <div class="platform-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+          <a href="https://www.youtube.com/@LukeInGame18" target="_blank" rel="noopener noreferrer" class="platform-card platform-featured card-youtube">
+            <div class="platform-top-row">
+              <div class="platform-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <span class="featured-pill pill-yt">VÍDEOS COMPLETOS &amp; SHORTS</span>
             </div>
             <div class="platform-info">
               <h3>YouTube</h3>
               <p class="platform-handle">@LukeInGame18</p>
-              <p class="platform-desc">Gameplays completas, VODs das lives, séries de Mundo Aberto e Shorts diários.</p>
+              <p class="platform-desc">Gameplays completas, VODs das lives, séries de Mundo Aberto, RPG, FPS, Corrida e Shorts diários.</p>
             </div>
-            <span class="platform-cta">Ver Canal →</span>
+            <span class="platform-cta">Ver Canal no YouTube →</span>
           </a>
+        </div>
 
+        <!-- Redes Complementares (Grid Compacto) -->
+        <div class="platforms-secondary">
           <a href="https://www.instagram.com/lukeingame18/" target="_blank" rel="noopener noreferrer" class="platform-card card-instagram">
             <div class="platform-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
@@ -211,7 +236,7 @@
             <div class="platform-info">
               <h3>X (Twitter)</h3>
               <p class="platform-handle">@LukeInGame18</p>
-              <p class="platform-desc">Avisos instantâneos de live, novidades de GTA VI e interação com a comunidade.</p>
+              <p class="platform-desc">Avisos instantâneos de live, novidades de GTA VI e interação com a galera.</p>
             </div>
             <span class="platform-cta">Acompanhar →</span>
           </a>
@@ -219,7 +244,7 @@
       </div>
     </section>
 
-    <!-- Vídeos & Conteúdo em Destaque (YouTube) -->
+    <!-- Vídeos & Conteúdo em Destaque (Layout Editorial: 1 Principal + 3 Secundários) -->
     <section id="videos" class="section">
       <div class="container">
         <div class="section-header">
@@ -235,7 +260,7 @@
           </div>
         </div>
 
-        <div class="videos-grid" id="videos-grid"></div>
+        <div class="videos-editorial" id="videos-grid"></div>
 
         <div class="section-footer">
           <a href="https://www.youtube.com/@LukeInGame18/videos" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
@@ -244,6 +269,46 @@
           <a href="https://www.youtube.com/@LukeInGame18/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             Explorar Shorts ↗
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agenda de Lives & Comunidade -->
+    <section id="agenda" class="section">
+      <div class="container">
+        <div class="schedule-banner">
+          <div class="schedule-info">
+            <span class="eyebrow">PROGRAMAÇÃO &amp; COMUNIDADE</span>
+            <h2>Fique por Dentro das Próximas Lives</h2>
+            <p class="schedule-desc">
+              Ative as notificações na Twitch e acompanhe os avisos de live no Discord e no X para não perder nenhuma sessão em Vice City.
+            </p>
+            <div class="schedule-slots">
+              <div class="slot-card">
+                <span class="slot-tag">FOCO PRINCIPAL</span>
+                <strong>GTA VI — Vice City</strong>
+                <span>Campanha, exploração e caos</span>
+              </div>
+              <div class="slot-card">
+                <span class="slot-tag">ROTAÇÃO DO CANAL</span>
+                <strong>Mundo Aberto &amp; RPG</strong>
+                <span>Aventura, FPS e Corrida</span>
+              </div>
+              <div class="slot-card">
+                <span class="slot-tag">COMUNIDADE</span>
+                <strong>Discord &amp; Chat Ao Vivo</strong>
+                <span>Avisos de live e resenha</span>
+              </div>
+            </div>
+          </div>
+          <div class="schedule-cta">
+            <a href="https://www.twitch.tv/lukeingame18/about" target="_blank" rel="noopener noreferrer" class="btn btn-primary full-width">
+              Acessar Discord / Painéis na Twitch ↗
+            </a>
+            <a href="https://twitter.com/LukeInGame18" target="_blank" rel="noopener noreferrer" class="btn btn-secondary full-width">
+              Avisos de Live no X (@LukeInGame18)
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 // =====================================================================
 // CONFIGURAÇÃO DO HUB LUKE IN GAME 18
-// Para adicionar vídeos específicos do YouTube com player embutido,
+// Para exibir vídeos reais com thumbnail do YouTube automaticamente,
 // basta preencher o campo `youtubeId` (ex: 'dQw4w9WgXcQ') em cada item.
 // =====================================================================
 const CHANNEL_CONFIG = {
@@ -9,24 +9,27 @@ const CHANNEL_CONFIG = {
   videos: [
     {
       title: 'Vice City Baby — Explorando o Mapa de GTA VI',
+      desc: 'Série principal do canal mergulhando nos segredos, perseguições e missões de GTA 6 em Vice City.',
       category: 'gta',
-      badge: 'GTA VI • DESTAQUE',
+      badge: 'DESTAQUE • GTA VI',
       meta: 'YouTube • Gameplay & Exploração',
       youtubeId: '',
       url: 'https://www.youtube.com/@LukeInGame18/videos',
       thumb: 'assets/hero-banner.svg',
     },
     {
-      title: 'Mais um Dia em Vice City — Missões e Caos',
+      title: 'Mais um Dia em Vice City — VOD Completo',
+      desc: 'Replay integral das transmissões da Twitch para assistir quando quiser.',
       category: 'gta',
-      badge: 'GTA VI • VOD',
+      badge: 'GTA VI • LIVE VOD',
       meta: 'YouTube • Transmissão Completa',
       youtubeId: '',
       url: 'https://www.youtube.com/@LukeInGame18/streams',
       thumb: 'assets/twitch-offline.svg',
     },
     {
-      title: 'Melhores Momentos & Cortes Insanos da Semana',
+      title: 'Melhores Momentos & Cortes Insanos',
+      desc: 'Clipes curtos, jogadas épicas e momentos engraçados direto das lives.',
       category: 'cortes',
       badge: 'SHORTS & CORTES',
       meta: 'YouTube Shorts • TikTok • Reels',
@@ -35,7 +38,8 @@ const CHANNEL_CONFIG = {
       thumb: 'assets/hero-banner.svg',
     },
     {
-      title: 'Mundo Aberto, RPG, FPS & Corrida — Maratona do Canal',
+      title: 'Mundo Aberto, RPG, FPS & Corrida',
+      desc: 'Playlists selecionadas com as melhores séries de mundo aberto do canal.',
       category: 'mundo-aberto',
       badge: 'MUNDO ABERTO',
       meta: 'YouTube • Séries & Playlists',
@@ -48,6 +52,25 @@ const CHANNEL_CONFIG = {
 
 // Ano automático no rodapé
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// =====================================================================
+// MENU MOBILE
+// =====================================================================
+const btnMenu = document.getElementById('btn-menu');
+const mobileMenu = document.getElementById('mobile-menu');
+
+if (btnMenu && mobileMenu) {
+  btnMenu.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    btnMenu.setAttribute('aria-expanded', String(!isHidden));
+  });
+  mobileMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      btnMenu.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
 
 // =====================================================================
 // PLAYER DINÂMICO DA TWITCH (LIVE + CHAT)
@@ -71,7 +94,6 @@ function getTwitchParent() {
 
 function loadTwitchPlayer() {
   if (window.location.protocol === 'file:') {
-    // A Twitch exige domínio HTTP/HTTPS para o iframe; abre diretamente o canal em nova aba se estiver em file://
     if (envHint) {
       envHint.innerHTML =
         'Para incorporar o player ao vivo aqui, hospede o site (ex: Netlify/Vercel/localhost). Abrindo <strong>twitch.tv/lukeingame18</strong>...';
@@ -116,7 +138,7 @@ btnToggleChat.addEventListener('click', toggleTwitchChat);
 btnCloseChat.addEventListener('click', toggleTwitchChat);
 
 // =====================================================================
-// GRADE DINÂMICA DE VÍDEOS DO YOUTUBE COM FILTROS
+// GRADE EDITORIAL DE VÍDEOS DO YOUTUBE COM FILTROS E PLAY OVERLAY
 // =====================================================================
 const videosGrid = document.getElementById('videos-grid');
 const filterBtns = document.querySelectorAll('.filter-btn');
@@ -128,22 +150,29 @@ function renderVideos(filter = 'all') {
       : CHANNEL_CONFIG.videos.filter((v) => v.category === filter);
 
   videosGrid.innerHTML = items
-    .map((v) => {
+    .map((v, idx) => {
+      const isFeatured = filter === 'all' && idx === 0;
       const thumbUrl = v.youtubeId
-        ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`
+        ? `https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg`
         : v.thumb;
       const targetUrl = v.youtubeId
         ? `https://www.youtube.com/watch?v=${v.youtubeId}`
         : v.url;
 
       return `
-        <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="video-card">
+        <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="video-card ${isFeatured ? 'is-featured' : ''}">
           <div class="video-thumb">
             <img src="${thumbUrl}" alt="${v.title}" loading="lazy" />
             <span class="video-badge">${v.badge}</span>
+            <div class="video-play-overlay" aria-hidden="true">
+              <div class="play-circle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </div>
+            </div>
           </div>
           <div class="video-body">
             <h3>${v.title}</h3>
+            ${isFeatured ? `<p class="video-desc">${v.desc}</p>` : ''}
             <p class="video-meta">${v.meta}</p>
           </div>
         </a>
