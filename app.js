@@ -1,12 +1,12 @@
 // =====================================================================
 // CONFIGURAÇÃO DO HUB LUKE IN GAME 18
-// Para exibir vídeos reais com thumbnail do YouTube automaticamente,
-// basta preencher o campo `youtubeId` (ex: 'dQw4w9WgXcQ') em cada item.
+// Os últimos vídeos do YouTube são carregados automaticamente via /api/youtube
+// quando hospedado na Vercel (com fallback elegante para abertura local).
 // =====================================================================
 const CHANNEL_CONFIG = {
   twitchChannel: 'lukeingame18',
   youtubeChannelUrl: 'https://www.youtube.com/@LukeInGame18',
-  videos: [
+  fallbackVideos: [
     {
       title: 'Vice City Baby — Explorando o Mapa de GTA VI',
       desc: 'Série principal do canal mergulhando nos segredos, perseguições e missões de GTA 6 em Vice City.',
@@ -49,6 +49,9 @@ const CHANNEL_CONFIG = {
     },
   ],
 };
+
+let activeVideos = [...CHANNEL_CONFIG.fallbackVideos];
+let currentFilter = 'all';
 
 // Ano automático no rodapé
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -96,7 +99,7 @@ function loadTwitchPlayer() {
   if (window.location.protocol === 'file:') {
     if (envHint) {
       envHint.innerHTML =
-        'Para incorporar o player ao vivo aqui, hospede o site (ex: Netlify/Vercel/localhost). Abrindo <strong>twitch.tv/lukeingame18</strong>...';
+        'Para incorporar o player ao vivo aqui, acesse a versão online na Vercel. Abrindo <strong>twitch.tv/lukeingame18</strong>...';
     }
     window.open(`https://www.twitch.tv/${CHANNEL_CONFIG.twitchChannel}`, '_blank', 'noopener');
     return;
@@ -138,32 +141,75 @@ btnToggleChat.addEventListener('click', toggleTwitchChat);
 btnCloseChat.addEventListener('click', toggleTwitchChat);
 
 // =====================================================================
-// GRADE EDITORIAL DE VÍDEOS DO YOUTUBE COM FILTROS E PLAY OVERLAY
+// MODAL PLAYER DO YOUTUBE (ASSISTIR DIRETO NO SITE)
+// =====================================================================
+const ytModal = document.getElementById('yt-modal');
+const ytModalBackdrop = document.getElementById('yt-modal-backdrop');
+const ytModalClose = document.getElementById('yt-modal-close');
+const ytModalTitle = document.getElementById('yt-modal-title');
+const ytModalExt = document.getElementById('yt-modal-ext');
+const ytModalPlayer = document.getElementById('yt-modal-player');
+
+function openVideoModal(video) {
+  ytModalTitle.textContent = video.title;
+  ytModalExt.href = video.url;
+  ytModalPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen title="${video.title}"></iframe>`;
+  ytModal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVideoModal() {
+  ytModal.classList.add('hidden');
+  ytModalPlayer.innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+if (ytModalClose) ytModalClose.addEventListener('click', closeVideoModal);
+if (ytModalBackdrop) ytModalBackdrop.addEventListener('click', closeVideoModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && ytModal && !ytModal.classList.contains('hidden')) {
+    closeVideoModal();
+  }
+});
+
+// =====================================================================
+// GRADE EDITORIAL DE VÍDEOS DO YOUTUBE (CARREGAMENTO AUTOMÁTICO)
 // =====================================================================
 const videosGrid = document.getElementById('videos-grid');
 const filterBtns = document.querySelectorAll('.filter-btn');
 
+function formatDatePt(iso) {
+  if (!iso) return 'YouTube • @LukeInGame18';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return 'YouTube • @LukeInGame18';
+  return `YouTube • ${d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })}`;
+}
+
 function renderVideos(filter = 'all') {
+  currentFilter = filter;
   const items =
     filter === 'all'
-      ? CHANNEL_CONFIG.videos
-      : CHANNEL_CONFIG.videos.filter((v) => v.category === filter);
+      ? activeVideos.slice(0, 7)
+      : activeVideos.filter((v) => v.category === filter).slice(0, 6);
 
-  videosGrid.innerHTML = items
+  const list = items.length ? items : activeVideos.slice(0, 4);
+
+  videosGrid.innerHTML = list
     .map((v, idx) => {
       const isFeatured = filter === 'all' && idx === 0;
       const thumbUrl = v.youtubeId
-        ? `https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg`
+        ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`
         : v.thumb;
       const targetUrl = v.youtubeId
         ? `https://www.youtube.com/watch?v=${v.youtubeId}`
         : v.url;
+      const metaText = v.meta || formatDatePt(v.published);
 
       return `
-        <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="video-card ${isFeatured ? 'is-featured' : ''}">
+        <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="video-card ${isFeatured ? 'is-featured' : ''}" data-yt-id="${v.youtubeId || ''}" data-idx="${idx}">
           <div class="video-thumb">
             <img src="${thumbUrl}" alt="${v.title}" loading="lazy" />
-            <span class="video-badge">${v.badge}</span>
+            <span class="video-badge">${isFeatured ? 'ÚLTIMO VÍDEO • ' : ''}${v.badge}</span>
             <div class="video-play-overlay" aria-hidden="true">
               <div class="play-circle">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -172,13 +218,46 @@ function renderVideos(filter = 'all') {
           </div>
           <div class="video-body">
             <h3>${v.title}</h3>
-            ${isFeatured ? `<p class="video-desc">${v.desc}</p>` : ''}
-            <p class="video-meta">${v.meta}</p>
+            ${isFeatured && v.desc ? `<p class="video-desc">${v.desc}</p>` : ''}
+            <p class="video-meta">${metaText}</p>
           </div>
         </a>
       `;
     })
     .join('');
+
+  // Se o vídeo tem youtubeId real, abre no player modal direto no site
+  videosGrid.querySelectorAll('.video-card').forEach((card) => {
+    const ytId = card.dataset.ytId;
+    if (!ytId) return;
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      const videoObj = activeVideos.find((item) => item.youtubeId === ytId);
+      if (videoObj) openVideoModal(videoObj);
+    });
+  });
+}
+
+async function fetchLatestYouTubeVideos() {
+  if (window.location.protocol === 'file:') return;
+  try {
+    const res = await fetch('/api/youtube');
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data.videos) && data.videos.length > 0) {
+      activeVideos = data.videos.map((v, i) => ({
+        ...v,
+        desc:
+          i === 0
+            ? 'Vídeo mais recente publicado no canal @LukeInGame18. Clique para assistir agora direto aqui no hub!'
+            : '',
+      }));
+      renderVideos(currentFilter);
+    }
+  } catch (err) {
+    // Mantém o fallback silenciosamente
+    console.warn('Feed YouTube indisponível:', err);
+  }
 }
 
 filterBtns.forEach((btn) => {
@@ -190,3 +269,4 @@ filterBtns.forEach((btn) => {
 });
 
 renderVideos('all');
+fetchLatestYouTubeVideos();
