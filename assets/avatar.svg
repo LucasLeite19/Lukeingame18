@@ -1,0 +1,40 @@
+<svg width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="avBgGlow_800" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1B143D" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#0E0B22" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#07060F" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="fPinkAv_800" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.800000000000001" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="fCyanAv_800" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.800000000000001" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Fundo Circular e Base Dark -->
+  <rect width="800" height="800" fill="#08070E"/>
+  <circle cx="400" cy="400" r="380" fill="url(#avBgGlow_800)" stroke="#7C3AED" stroke-opacity="0.3" stroke-width="2.4000000000000004"/>
+
+  <g transform="scale(1.6)">
+    <!-- Cantoneira Superior Direita: Afastada para fora (x=412) garantindo folga limpa do texto -->
+    <path d="M265 112H384L412 140V248" stroke="#7C3AED" stroke-width="15" stroke-linecap="square" fill="none"/>
+    <path d="M280 99H392L426 133V236" stroke="#FF2A85" stroke-width="6.5" stroke-linecap="square" fill="none" filter="url(#fPinkAv_800)"/>
+
+    <!-- Cantoneira Inferior Esquerda: 100% Simétrica (x=88) garantindo folga limpa do texto -->
+    <path d="M235 388H116L88 360V252" stroke="#7C3AED" stroke-width="15" stroke-linecap="square" fill="none"/>
+    <path d="M220 401H108L74 367V264" stroke="#00F0FF" stroke-width="6.5" stroke-linecap="square" fill="none" filter="url(#fCyanAv_800)"/>
+
+    <!-- Tipografia Hero: LUKE (Centralizado e dimensionado sem tocar nas barras laterais) -->
+    <!-- Sombra Projetada 3D -->
+    <text x="255" y="268" text-anchor="middle" font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="84" fill="#FF2A85">LUKE</text>
+    <!-- Texto Principal Branco -->
+    <text x="250" y="263" text-anchor="middle" font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="84" fill="#FFFFFF">LUKE</text>
+
+    <!-- Subtítulo: IN GAME 18 (Ciano Elétrico + 18 em Magenta Neon) -->
+    <text x="254" y="308" text-anchor="middle" font-family="'Chakra Petch', 'Arial', sans-serif" font-weight="700" font-size="25" letter-spacing="8" fill="#00F0FF">IN GAME <tspan fill="#FF2A85">18</tspan></text>
+  </g>
+</svg>

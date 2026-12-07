@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUKE IN GAME 18 — Hub Oficial • GTA VI &amp; Mundo Aberto</title>
+  <meta name="description" content="Hub oficial do criador Luke In Game 18 (@lukeingame18). Lives na Twitch, vídeos de GTA VI e jogos de Mundo Aberto, RPG, FPS e Corrida." />
+  <link rel="icon" type="image/svg+xml" href="assets/avatar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,800;1,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Vice Night Glows -->
+  <div class="bg-glow bg-glow-purple" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-pink" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-cyan" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#topo" class="brand">
+        <img src="assets/avatar.svg" alt="Avatar Luke In Game 18" class="nav-avatar" />
+        <div class="brand-text">
+          <span class="brand-luke">LUKE</span>
+          <span class="brand-sub">IN GAME <span class="accent-pink">18</span></span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#live">Live Twitch</a>
+        <a href="#plataformas">Redes</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+
+      <a href="https://www.twitch.tv/lukeingame18" target="_blank" rel="noopener noreferrer" class="btn btn-twitch-sm">
+        <span class="live-dot"></span>
+        Acompanhar Live
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="live-dot"></span>
+            <span>FOCO ATUAL: GTA VI (VICE CITY) &amp; MUNDO ABERTO</span>
+          </div>
+
+          <div class="hero-lockup">
+            <div class="bracket bracket-tr" aria-hidden="true"></div>
+            <div class="bracket bracket-bl" aria-hidden="true"></div>
+            <h1>
+              <span class="hero-luke">LUKE</span>
+              <span class="hero-ingame">IN GAME <span class="accent-pink">18</span></span>
+            </h1>
+          </div>
+
+          <p class="hero-desc">
+            Bem-vindo ao hub oficial do canal <strong>@lukeingame18</strong>. Explorando cada canto de <strong>Vice City</strong> no <strong>GTA 6</strong> e mergulhando nos melhores jogos de <strong>Mundo Aberto, RPG, FPS e Corrida</strong> — com lives descontraídas, cortes diários e muita resenha no chat.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#live" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Assistir Live / Última Transmissão
+            </a>
+            <a href="#plataformas" class="btn btn-secondary">
+              Todas as Redes (@lukeingame18)
+            </a>
+          </div>
+
+          <div class="genre-tags">
+            <span class="tag tag-pink">GTA VI</span>
+            <span class="tag tag-cyan">Mundo Aberto</span>
+            <span class="tag tag-purple">RPG</span>
+            <span class="tag tag-cyan">FPS</span>
+            <span class="tag tag-pink">Corrida</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-showcase">
+            <div class="avatar-ring"></div>
+            <img src="assets/avatar.svg" alt="Identidade Visual Luke In Game 18" class="hero-avatar" />
+            <div class="floating-badge badge-top">@lukeingame18</div>
+            <div class="floating-badge badge-bottom">VICE NIGHT EDITION</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Twitch Live & Offline Player Section -->
+    <section id="live" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">TRANSMISSÃO AO VIVO &amp; REPLAY</span>
+            <h2>Twitch — Canal Oficial</h2>
+          </div>
+          <div class="live-controls">
+            <button id="btn-load-twitch" class="btn btn-outline" type="button">
+              Conectar Player Ao Vivo
+            </button>
+            <button id="btn-toggle-chat" class="btn btn-outline" type="button">
+              Mostrar Chat
+            </button>
+            <a href="https://www.twitch.tv/lukeingame18" target="_blank" rel="noopener noreferrer" class="btn btn-twitch-sm">
+              Abrir na Twitch ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="twitch-stage" id="twitch-stage">
+          <div class="player-frame" id="twitch-player-container">
+            <!-- Fallback elegante com a arte oficial de Canal Offline quando aberto localmente ou antes de conectar -->
+            <div class="offline-preview" id="twitch-offline-preview">
+              <img src="assets/twitch-offline.svg" alt="Banner Oficial Canal Offline Luke In Game 18" class="offline-img" />
+              <div class="offline-overlay">
+                <button id="btn-play-overlay" class="play-cta" type="button" aria-label="Carregar transmissão da Twitch">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <span>Carregar Player da Twitch</span>
+                </button>
+                <p class="overlay-hint" id="twitch-env-hint">
+                  Clique para carregar a live ou última transmissão de <strong>twitch.tv/lukeingame18</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="chat-panel hidden" id="twitch-chat-panel" aria-label="Chat da Twitch">
+            <div class="chat-header">
+              <span>CHAT AO VIVO • @lukeingame18</span>
+              <button id="btn-close-chat" type="button" class="icon-close" aria-label="Fechar chat">✕</button>
+            </div>
+            <div id="twitch-chat-container" class="chat-body"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hub de Plataformas (5 Redes) -->
+    <section id="plataformas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">ECOSSISTEMA UNIFICADO</span>
+            <h2>Acompanhe em Todas as Plataformas</h2>
+          </div>
+          <span class="handle-chip">@lukeingame18</span>
+        </div>
+
+        <div class="platforms-grid">
+          <a href="https://www.twitch.tv/lukeingame18" target="_blank" rel="noopener noreferrer" class="platform-card card-twitch">
+            <div class="platform-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 2H21V15L16 20H11L7 23V20H3V2Z"/><line x1="10" y1="7" x2="10" y2="12"/><line x1="15" y1="7" x2="15" y2="12"/></svg>
+            </div>
+            <div class="platform-info">
+              <h3>Twitch</h3>
+              <p class="platform-handle">twitch.tv/lukeingame18</p>
+              <p class="platform-desc">Lives de GTA VI, exploração em Vice City e muita resenha ao vivo com o chat.</p>
+            </div>
+            <span class="platform-cta">Entrar na Live →</span>
+          </a>
+
+          <a href="https://www.youtube.com/@LukeInGame18" target="_blank" rel="noopener noreferrer" class="platform-card card-youtube">
+            <div class="platform-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div class="platform-info">
+              <h3>YouTube</h3>
+              <p class="platform-handle">@LukeInGame18</p>
+              <p class="platform-desc">Gameplays completas, VODs das lives, séries de Mundo Aberto e Shorts diários.</p>
+            </div>
+            <span class="platform-cta">Ver Canal →</span>
+          </a>
+
+          <a href="https://www.instagram.com/lukeingame18/" target="_blank" rel="noopener noreferrer" class="platform-card card-instagram">
+            <div class="platform-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div class="platform-info">
+              <h3>Instagram</h3>
+              <p class="platform-handle">@lukeingame18</p>
+              <p class="platform-desc">Reels com melhores momentos, bastidores do setup e avisos nos Stories.</p>
+            </div>
+            <span class="platform-cta">Seguir Perfil →</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@lukeingame18" target="_blank" rel="noopener noreferrer" class="platform-card card-tiktok">
+            <div class="platform-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3V15.5A4.5 4.5 0 1 1 10 11.2"/><path d="M14 6.5C15.5 8.5 17.8 9.5 20 9.5"/></svg>
+            </div>
+            <div class="platform-info">
+              <h3>TikTok</h3>
+              <p class="platform-handle">@lukeingame18</p>
+              <p class="platform-desc">Cortes rápidos, clipes engraçados e jogadas insanas direto das lives.</p>
+            </div>
+            <span class="platform-cta">Assistir Cortes →</span>
+          </a>
+
+          <a href="https://twitter.com/LukeInGame18" target="_blank" rel="noopener noreferrer" class="platform-card card-x">
+            <div class="platform-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+            </div>
+            <div class="platform-info">
+              <h3>X (Twitter)</h3>
+              <p class="platform-handle">@LukeInGame18</p>
+              <p class="platform-desc">Avisos instantâneos de live, novidades de GTA VI e interação com a comunidade.</p>
+            </div>
+            <span class="platform-cta">Acompanhar →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vídeos & Conteúdo em Destaque (YouTube) -->
+    <section id="videos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">YOUTUBE • CONTEÚDO RECENTE</span>
+            <h2>Destaques &amp; Séries do Canal</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar conteúdo">
+            <button class="filter-btn active" data-filter="all" type="button">Todos</button>
+            <button class="filter-btn" data-filter="gta" type="button">GTA VI</button>
+            <button class="filter-btn" data-filter="mundo-aberto" type="button">Mundo Aberto</button>
+            <button class="filter-btn" data-filter="cortes" type="button">Cortes &amp; Lives</button>
+          </div>
+        </div>
+
+        <div class="videos-grid" id="videos-grid"></div>
+
+        <div class="section-footer">
+          <a href="https://www.youtube.com/@LukeInGame18/videos" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Ver Todos os Vídeos no YouTube ↗
+          </a>
+          <a href="https://www.youtube.com/@LukeInGame18/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Explorar Shorts ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre o Canal (Copy Oficial Aprovada) -->
+    <section id="sobre" class="section">
+      <div class="container about-grid">
+        <div class="about-card">
+          <span class="eyebrow">SOBRE O CANAL</span>
+          <h2>Bem-vindo à live do Luke In Game 18!</h2>
+          <p>
+            Se você curte liberdade para explorar mapas gigantes, ação cinematográfica, carros velozes e boas risadas, você está no lugar certo!
+          </p>
+          <p>
+            Atualmente estamos vivendo intensamente em <strong>Vice City</strong>, explorando a campanha, os segredos, as missões e o caos do <strong>GTA 6</strong>. Mas a jornada não para por aí: nosso canal é a casa dos jogos de <strong>Mundo Aberto</strong>, passando por <strong>RPGs imersivos</strong>, <strong>FPS</strong> frenéticos e jogos de <strong>Corrida</strong> de tirar o fôlego.
+          </p>
+          <ul class="about-highlights">
+            <li><span class="hl-icon">🌴</span> <strong>Foco Atual:</strong> Gameplay completa, exploração e momentos insanos no GTA 6.</li>
+            <li><span class="hl-icon">🌍</span> <strong>Estilo de Jogo:</strong> Mundo Aberto, Ação, RPG, FPS e Corrida.</li>
+            <li><span class="hl-icon">💬</span> <strong>Resenha no Chat:</strong> Lives descontraídas para alegrar o seu dia e jogar conversa fora.</li>
+          </ul>
+        </div>
+
+        <div class="rules-card">
+          <span class="eyebrow">COMUNIDADE &amp; REGRAS DO CHAT</span>
+          <h3>Convivência na Live</h3>
+          <ul class="rules-list">
+            <li>Sem backseat gaming: não dê spoilers, dicas ou pistas a menos que eu peça.</li>
+            <li>Não peça para trocar de jogo — jogo conforme a vontade do momento e aviso em live.</li>
+            <li>Respeito acima de tudo: xingamentos ou toxicidade resultam em banimento.</li>
+            <li>Sem spam, flood, divulgação de outras streams ou links sem permissão.</li>
+            <li>Chega junto, ativa as notificações e divirta-se com a galera!</li>
+          </ul>
+          <a href="https://www.twitch.tv/lukeingame18/about" target="_blank" rel="noopener noreferrer" class="btn btn-primary full-width">
+            Seguir na Twitch (@lukeingame18)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/avatar.svg" alt="Luke In Game 18" class="footer-avatar" />
+        <div>
+          <strong>LUKE IN GAME <span class="accent-pink">18</span></strong>
+          <p>GTA VI • Mundo Aberto • RPG • FPS • Corrida</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.twitch.tv/lukeingame18" target="_blank" rel="noopener noreferrer">Twitch</a>
+        <a href="https://www.youtube.com/@LukeInGame18" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.instagram.com/lukeingame18/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@lukeingame18" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://twitter.com/LukeInGame18" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+      <p class="footer-copy">© <span id="year"></span> @lukeingame18 — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

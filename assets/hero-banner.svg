@@ -1,0 +1,84 @@
+<svg width="1500" height="500" viewBox="0 0 1500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="twCenterGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1F1749" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#120D2C" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#07060E" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="fPinkTw" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="fCyanTw" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Fundo Integrado Contínuo Escuro -->
+  <rect width="1500" height="500" fill="#0A0A12"/>
+  <rect width="1500" height="500" fill="url(#twCenterGlow)"/>
+
+  <!-- Feixes Neon em Degradê nas Extremidades (Design Unificado) -->
+  <path d="M0 0H280L180 110H60L0 170V0Z" fill="#7C3AED" fill-opacity="0.32"/>
+  <path d="M0 330L60 390H180L280 500H0V330Z" fill="#7C3AED" fill-opacity="0.25"/>
+  <path d="M1500 0H1220L1320 110H1440L1500 170V0Z" fill="#008080" fill-opacity="0.32"/>
+  <path d="M1500 330L1440 390H1320L1220 500H1500V330Z" fill="#FF2A85" fill-opacity="0.32"/>
+
+  <!-- Linhas HUD Tecnológicas Integradas -->
+  <path d="M60 30H420L445 55H1440" stroke="#7C3AED" stroke-opacity="0.22" stroke-width="1.8"/>
+  <path d="M60 470H1440" stroke="#7C3AED" stroke-opacity="0.22" stroke-width="1.8"/>
+  <path d="M1440 55V470" stroke="#7C3AED" stroke-opacity="0.15" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- MOTIVOS GAMER & RPG SUTIS (Posicionados nos flancos sem colisão) -->
+  <!-- Lado Esquerdo: D20 + Espadas Cruzadas -->
+  <g transform="translate(190, 180) scale(0.85)" stroke="#7C3AED" stroke-opacity="0.28" stroke-width="2.5" fill="none">
+    <polygon points="50,10 95,32 95,82 50,104 5,82 5,32" stroke="#7C3AED"/>
+    <polygon points="50,10 50,60 95,82" stroke="#FF2A85" stroke-opacity="0.3"/>
+    <polygon points="50,10 50,60 5,82" stroke="#00F0FF" stroke-opacity="0.3"/>
+    <line x1="50" y1="60" x2="50" y2="104"/>
+    <g transform="translate(110, 15)">
+      <line x1="10" y1="10" x2="70" y2="70" stroke="#00F0FF" stroke-opacity="0.3" stroke-width="2.5"/>
+      <line x1="70" y1="10" x2="10" y2="70" stroke="#FF2A85" stroke-opacity="0.3" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <!-- Lado Direito: Controle Gamer + Mira Tática FPS -->
+  <!-- REVISADO: Y: 200 (Meia altura, totalmente fora da pintura superior e da cantoneira) -->
+  <g transform="translate(1170, 185) scale(0.85)" stroke="#7C3AED" stroke-opacity="0.28" stroke-width="2.5" fill="none">
+    <!-- Controle -->
+    <path d="M25 40C25 18 40 10 65 10H80C105 10 120 18 120 40L130 80C132 95 120 105 105 102L85 85H60L40 102C25 105 13 95 15 80L25 40Z" stroke="#7C3AED"/>
+    <path d="M40 35V52M31 43H49" stroke="#00F0FF" stroke-opacity="0.35" stroke-width="3"/>
+    <circle cx="95" cy="38" r="3.5" fill="#FF2A85" fill-opacity="0.4"/>
+    <circle cx="105" cy="45" r="3.5" fill="#00F0FF" fill-opacity="0.4"/>
+    <!-- Mira Tática -->
+    <g transform="translate(125, 5)">
+      <circle cx="45" cy="45" r="40" stroke="#FF2A85" stroke-opacity="0.3" stroke-dasharray="8 6"/>
+      <circle cx="45" cy="45" r="20" stroke="#00F0FF" stroke-opacity="0.3"/>
+      <circle cx="45" cy="45" r="5" fill="#FF2A85" fill-opacity="0.4"/>
+      <line x1="45" y1="0" x2="45" y2="90" stroke="#00F0FF" stroke-opacity="0.25"/>
+      <line x1="0" y1="45" x2="90" y2="45" stroke="#00F0FF" stroke-opacity="0.25"/>
+    </g>
+  </g>
+
+  <!-- BLOCO DA MARCA 100% CENTRALIZADO NO EIXO X: 750 -->
+  <!-- Cantoneiras em L com Respiro Adequado -->
+  <!-- Superior Direita: X: 970..1090, Y: 85..190 -->
+  <path d="M970 95H1070L1095 120V195" stroke="#7C3AED" stroke-width="16" stroke-linecap="square" fill="none"/>
+  <path d="M985 80H1080L1110 110V180" stroke="#FF2A85" stroke-width="7" stroke-linecap="square" fill="none" filter="url(#fPinkTw)"/>
+
+  <!-- Inferior Esquerda: X: 530..410, Y: 320..215 -->
+  <path d="M530 315H430L405 290V215" stroke="#7C3AED" stroke-width="16" stroke-linecap="square" fill="none"/>
+  <path d="M515 330H420L390 300V230" stroke="#00F0FF" stroke-width="7" stroke-linecap="square" fill="none" filter="url(#fCyanTw)"/>
+
+  <!-- Tipografia Hero Centralizada (Eixo X: 750) -->
+  <text x="756" y="226" text-anchor="middle" font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="130" fill="#FF2A85">LUKE</text>
+  <text x="750" y="220" text-anchor="middle" font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="130" fill="#FFFFFF">LUKE</text>
+
+  <!-- IN GAME 18 -->
+  <text x="754" y="284" text-anchor="middle" font-family="'Chakra Petch', 'Arial', sans-serif" font-weight="700" font-size="38" letter-spacing="12" fill="#00F0FF">IN GAME <tspan fill="#FF2A85">18</tspan></text>
+
+  <!-- BARRA SOCIAL: @LUKEINGAME18 (Perfeitamente centralizada no eixo X: 750) -->
+  <rect x="605" y="340" width="290" height="46" rx="23" fill="#120E28" stroke="#7C3AED" stroke-width="2"/>
+  <text x="750" y="371" text-anchor="middle" font-family="'Chakra Petch', 'Arial', sans-serif" font-weight="700" font-size="22" letter-spacing="4" fill="#FFFFFF">@lukeingame18</text>
+</svg>

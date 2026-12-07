@@ -1,0 +1,99 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glowOff" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#22174F" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#120D2E" stop-opacity="0.95"/>
+      <stop offset="85%" stop-color="#090814" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#050409" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="fPinkOff" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="fCyanOff" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Fundo Total Escuro com Glow Central Imersivo -->
+  <rect width="1920" height="1080" fill="#0A0A12"/>
+  <circle cx="960" cy="540" r="800" fill="url(#glowOff)"/>
+
+  <!-- Feixes Neon Geométricos nos 4 Cantos -->
+  <path d="M0 0H380L240 160H70L0 270V0Z" fill="#7C3AED" fill-opacity="0.32"/>
+  <path d="M0 810L70 920H240L380 1080H0V810Z" fill="#FF2A85" fill-opacity="0.32"/>
+  <path d="M1920 0H1540L1680 160H1850L1920 270V0Z" fill="#008080" fill-opacity="0.32"/>
+  <path d="M1920 810L1850 920H1680L1540 1080H1920V810Z" fill="#7C3AED" fill-opacity="0.32"/>
+
+  <!-- Moldura HUD Tecnológica -->
+  <rect x="50" y="40" width="1820" height="1000" rx="24" stroke="#7C3AED" stroke-opacity="0.22" stroke-width="2" fill="none"/>
+  <path d="M90 40H230L255 65H380" stroke="#00F0FF" stroke-width="2" fill="none"/>
+  <path d="M1830 40H1690L1665 65H1540" stroke="#FF2A85" stroke-width="2" fill="none"/>
+  <path d="M90 1040H230L255 1015H380" stroke="#FF2A85" stroke-width="2" fill="none"/>
+  <path d="M1830 1040H1690L1665 1015H1540" stroke="#00F0FF" stroke-width="2" fill="none"/>
+
+  <!-- MOTIVOS GAMER & RPG DISTRIBUÍDOS EM 4 QUADRANTES (Harmônico, sem ícones colados em sequência) -->
+  <!-- Quadrante Superior Esquerdo: Dado D20 (RPG) -->
+  <g transform="translate(205, 255) rotate(-8 50 55) scale(1.08)" stroke="#7C3AED" stroke-opacity="0.24" stroke-width="2.8" fill="none">
+    <polygon points="50,10 95,32 95,82 50,104 5,82 5,32" stroke="#7C3AED"/>
+    <polygon points="50,10 50,60 95,82" stroke="#FF2A85" stroke-opacity="0.32"/>
+    <polygon points="50,10 50,60 5,82" stroke="#00F0FF" stroke-opacity="0.32"/>
+    <line x1="50" y1="60" x2="50" y2="104"/>
+  </g>
+
+  <!-- Quadrante Inferior Esquerdo: Espadas Cruzadas (RPG / Ação) -->
+  <g transform="translate(240, 720) rotate(6 45 45) scale(1.08)" stroke="#7C3AED" stroke-opacity="0.24" stroke-width="3" fill="none" stroke-linecap="round">
+    <line x1="12" y1="12" x2="78" y2="78" stroke="#00F0FF" stroke-opacity="0.32"/>
+    <line x1="78" y1="12" x2="12" y2="78" stroke="#FF2A85" stroke-opacity="0.32"/>
+    <line x1="20" y1="64" x2="36" y2="80" stroke="#7C3AED"/>
+    <line x1="70" y1="64" x2="54" y2="80" stroke="#7C3AED"/>
+  </g>
+
+  <!-- Quadrante Superior Direito: Controle Gamer -->
+  <g transform="translate(1595, 255) rotate(8 72 56) scale(1.06)" stroke="#7C3AED" stroke-opacity="0.24" stroke-width="2.8" fill="none">
+    <path d="M25 40C25 18 40 10 65 10H80C105 10 120 18 120 40L130 80C132 95 120 105 105 102L85 85H60L40 102C25 105 13 95 15 80L25 40Z" stroke="#7C3AED"/>
+    <path d="M40 35V52M31 43H49" stroke="#00F0FF" stroke-opacity="0.36" stroke-width="3"/>
+    <circle cx="95" cy="38" r="3.5" fill="#FF2A85" fill-opacity="0.42"/>
+    <circle cx="105" cy="45" r="3.5" fill="#00F0FF" fill-opacity="0.42"/>
+  </g>
+
+  <!-- Quadrante Inferior Direito: Mira Tática FPS -->
+  <g transform="translate(1605, 715) scale(1.08)" stroke="#7C3AED" stroke-opacity="0.24" stroke-width="2.4" fill="none">
+    <circle cx="45" cy="45" r="42" stroke="#FF2A85" stroke-opacity="0.3" stroke-dasharray="8 6"/>
+    <circle cx="45" cy="45" r="22" stroke="#00F0FF" stroke-opacity="0.32"/>
+    <circle cx="45" cy="45" r="5" fill="#FF2A85" fill-opacity="0.42"/>
+    <line x1="45" y1="0" x2="45" y2="90" stroke="#00F0FF" stroke-opacity="0.25"/>
+    <line x1="0" y1="45" x2="90" y2="45" stroke="#00F0FF" stroke-opacity="0.25"/>
+  </g>
+
+  <!-- 1. BADGE DE STATUS: CANAL OFFLINE (Realinhado — bolinha separada do texto com folga limpa) -->
+  <g transform="translate(960, 175)">
+    <rect x="-190" y="-25" width="380" height="50" rx="25" fill="#140F2E" stroke="#FF2A85" stroke-width="2.5"/>
+    <circle cx="-132" cy="0" r="6" fill="#FF2A85"/>
+    <circle cx="-132" cy="0" r="12" stroke="#FF2A85" stroke-opacity="0.5" stroke-width="2"/>
+    <text x="20" y="7" text-anchor="middle" font-family="'Chakra Petch', 'Arial', sans-serif" font-weight="700" font-size="20" letter-spacing="5" fill="#FFFFFF">CANAL OFFLINE</text>
+  </g>
+
+  <!-- 2. CANTONEIRAS EM 'L' 100% SIMÉTRICAS (Centro Exato: X=960, Y=490) -->
+  <path d="M1290 305H1430L1465 340V455" stroke="#7C3AED" stroke-width="22" stroke-linecap="square" fill="none"/>
+  <path d="M1310 285H1448L1486 323V435" stroke="#FF2A85" stroke-width="10" stroke-linecap="square" fill="none" filter="url(#fPinkOff)"/>
+
+  <path d="M630 675H490L455 640V525" stroke="#7C3AED" stroke-width="22" stroke-linecap="square" fill="none"/>
+  <path d="M610 695H472L434 657V545" stroke="#00F0FF" stroke-width="10" stroke-linecap="square" fill="none" filter="url(#fCyanOff)"/>
+
+  <!-- 3. LOGO HERO 100% CENTRALIZADO HORIZONTAL E VERTICALMENTE DENTRO DAS CANTONEIRAS (Centro Y=490) -->
+  <text x="968" y="527" text-anchor="middle" font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="180" fill="#FF2A85">LUKE</text>
+  <text x="960" y="519" text-anchor="middle" font-family="'Montserrat', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="180" fill="#FFFFFF">LUKE</text>
+  <text x="966" y="590" text-anchor="middle" font-family="'Chakra Petch', 'Arial', sans-serif" font-weight="700" font-size="48" letter-spacing="15" fill="#00F0FF">IN GAME <tspan fill="#FF2A85">18</tspan></text>
+
+  <!-- 4. MENSAGEM: OBRIGADO POR ASSISTIR (Y: 780 com amplo respiro) -->
+  <text x="960" y="780" text-anchor="middle" font-family="'Chakra Petch', 'Arial', sans-serif" font-weight="700" font-size="32" letter-spacing="6" fill="#FFFFFF">OBRIGADO POR ASSISTIR! A LIVE VOLTA EM BREVE.</text>
+  <text x="960" y="830" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="20" fill="#94A3B8">Ative as notificações para acompanhar as próximas transmissões.</text>
+
+  <!-- 5. BARRA SOCIAL: @LUKEINGAME18 (Base Centralizada - Y: 920) -->
+  <g transform="translate(960, 920)">
+    <rect x="-195" y="-28" width="390" height="56" rx="28" fill="#120E2B" stroke="#7C3AED" stroke-width="2.5"/>
+    <text x="0" y="9" text-anchor="middle" font-family="'Chakra Petch', 'Arial', sans-serif" font-weight="700" font-size="26" letter-spacing="4" fill="#00F0FF">@lukeingame18</text>
+  </g>
+</svg>
