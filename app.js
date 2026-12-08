@@ -76,6 +76,12 @@ if (btnMenu && mobileMenu) {
       btnMenu.setAttribute('aria-expanded', 'false');
     });
   });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1120 && !mobileMenu.classList.contains('hidden')) {
+      mobileMenu.classList.add('hidden');
+      btnMenu.setAttribute('aria-expanded', 'false');
+    }
+  });
 }
 
 // =====================================================================

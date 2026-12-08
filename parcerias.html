@@ -34,8 +34,22 @@
         <a href="#contato">Contato Comercial</a>
       </nav>
 
-      <a href="#contato" class="btn btn-twitch-sm">Proposta Comercial</a>
+      <div class="nav-actions">
+        <a href="#contato" class="btn btn-twitch-sm">Proposta Comercial</a>
+        <button id="btn-menu" class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
+
+    <!-- Mobile Menu Drawer -->
+    <nav id="mobile-menu" class="mobile-menu hidden" aria-label="Menu mobile parcerias">
+      <a href="index.html" class="mobile-link mobile-link-highlight">← Voltar ao Hub</a>
+      <a href="#setup" class="mobile-link">Setup Oficial</a>
+      <a href="#midia-kit" class="mobile-link">Media Kit</a>
+      <a href="#formatos" class="mobile-link">Formatos de Publi</a>
+      <a href="#contato" class="mobile-link">Contato Comercial</a>
+    </nav>
   </header>
 
   <main>
@@ -156,9 +170,12 @@
             <span class="eyebrow">MEDIA KIT • MARCAS &amp; AGÊNCIAS</span>
             <h2>Por Que Anunciar no Luke In Game 18?</h2>
           </div>
-          <button id="btn-copy-mediakit" class="btn btn-secondary" type="button">
-            Copiar Resumo do Media Kit
-          </button>
+          <div class="mediakit-copy-wrap">
+            <button id="btn-copy-mediakit" class="btn btn-secondary" type="button">
+              Copiar Resumo do Media Kit
+            </button>
+            <p id="copy-feedback" class="clip-feedback hidden" role="status" aria-live="polite"></p>
+          </div>
         </div>
 
         <div class="metrics-grid">
@@ -226,7 +243,6 @@
             <p class="schedule-desc">
               Entre em contato pelas redes oficiais ou pelo Discord para receber disponibilidade de agenda, valores personalizados e pacotes combinados.
             </p>
-            <p id="copy-feedback" class="clip-feedback hidden"></p>
           </div>
           <div class="schedule-cta">
             <a href="https://www.instagram.com/lukeingame18/" target="_blank" rel="noopener noreferrer" class="btn btn-primary full-width">
@@ -264,6 +280,29 @@
 
   <script>
     document.getElementById('year-parcerias').textContent = new Date().getFullYear();
+
+    // Menu mobile em parcerias.html
+    const btnMenu = document.getElementById('btn-menu');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (btnMenu && mobileMenu) {
+      btnMenu.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        btnMenu.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          btnMenu.setAttribute('aria-expanded', 'false');
+        });
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1120 && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          btnMenu.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
     const btnCopy = document.getElementById('btn-copy-mediakit');
     const feedback = document.getElementById('copy-feedback');
     if (btnCopy) {
