@@ -74,6 +74,76 @@ body {
   color: var(--magenta);
 }
 
+/* Live Alert Top Bar */
+.live-alert-bar {
+  background: linear-gradient(90deg, #5B21B6 0%, #FF2A85 55%, #7C3AED 100%);
+  color: #fff;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+.live-alert-bar.hidden {
+  display: none;
+}
+.live-alert-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.live-alert-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.live-badge-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(10, 10, 18, 0.85);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.live-alert-meta {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 12px;
+  color: #FFE4F1;
+}
+.live-status-row {
+  margin-top: 8px;
+}
+.countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18, 14, 40, 0.9);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+.countdown-pill.is-live {
+  border-color: var(--magenta);
+  background: rgba(255, 42, 133, 0.18);
+  color: #fff;
+}
+.nav-highlight {
+  color: var(--magenta) !important;
+}
+.mobile-link-highlight {
+  color: var(--magenta) !important;
+  border: 1px solid rgba(255, 42, 133, 0.4);
+}
+
 /* Navbar */
 .navbar {
   position: sticky;
@@ -987,6 +1057,253 @@ h2 {
   display: block;
 }
 
+/* Fase 1: Diário de Campanha */
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 18px;
+}
+.campaign-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.campaign-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+}
+.campaign-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.campaign-status {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.status-playing { background: rgba(255, 42, 133, 0.18); color: var(--magenta); border: 1px solid rgba(255, 42, 133, 0.55); }
+.status-done { background: rgba(0, 240, 255, 0.14); color: var(--cyan); border: 1px solid rgba(0, 240, 255, 0.45); }
+.status-queue { background: rgba(124, 58, 237, 0.2); color: #DDD6FE; border: 1px solid rgba(124, 58, 237, 0.5); }
+.campaign-rating {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #FACC15;
+}
+.campaign-card h3 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 19px;
+}
+.campaign-note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.progress-track {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--purple), var(--magenta), var(--cyan));
+}
+
+/* Fase 2: Comunidade (Votação + Clipes) */
+.community-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+}
+.poll-card,
+.clips-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.poll-header h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.poll-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+.poll-options {
+  display: grid;
+  gap: 12px;
+}
+.poll-option {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background: rgba(10, 10, 18, 0.78);
+  border: 1.5px solid rgba(124, 58, 237, 0.35);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.poll-option:hover {
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+.poll-option.selected {
+  border-color: var(--magenta);
+  box-shadow: 0 0 20px rgba(255, 42, 133, 0.25);
+}
+.poll-bar-bg {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.32), rgba(255, 42, 133, 0.28));
+  transition: width 0.45s ease;
+  pointer-events: none;
+}
+.poll-option-content {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.poll-option-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+.poll-option-genre {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.poll-option-pct {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+.poll-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(124, 58, 237, 0.22);
+  padding-top: 12px;
+}
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--cyan);
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.btn-link.hidden {
+  display: none;
+}
+.clips-list {
+  display: grid;
+  gap: 10px;
+}
+.clip-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(10, 10, 18, 0.72);
+  border: 1px solid rgba(124, 58, 237, 0.28);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s;
+}
+.clip-item:hover {
+  border-color: var(--cyan);
+}
+.clip-item strong {
+  display: block;
+  font-size: 14px;
+}
+.clip-item span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.clip-go {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--magenta);
+  white-space: nowrap;
+}
+.clip-form {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(124, 58, 237, 0.22);
+}
+.clip-form input {
+  width: 100%;
+  background: rgba(7, 6, 14, 0.9);
+  border: 1.5px solid rgba(124, 58, 237, 0.38);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+}
+.clip-form input:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+.clip-form-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+.clip-feedback {
+  font-size: 12.5px;
+  color: var(--cyan);
+}
+.clip-feedback.hidden {
+  display: none;
+}
+
 /* Schedule & Community Banner */
 .schedule-banner {
   background: linear-gradient(135deg, rgba(24, 18, 58, 0.94) 0%, rgba(12, 10, 26, 0.96) 100%);
@@ -1150,6 +1467,117 @@ h2 {
   color: var(--text-muted);
 }
 
+/* Fase 3: Página de Setup & Media Kit (parcerias.html) */
+.parcerias-hero {
+  padding: 68px 0 56px;
+}
+.parcerias-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.08;
+  margin-bottom: 18px;
+  max-width: 820px;
+}
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.setup-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.setup-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+}
+.setup-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.affiliate-tag {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.setup-card h3 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 19px;
+}
+.setup-desc {
+  font-size: 13.5px;
+  color: var(--text-soft);
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.metric-card {
+  background: linear-gradient(150deg, rgba(28, 20, 66, 0.92) 0%, rgba(12, 10, 26, 0.95) 100%);
+  border: 1.5px solid rgba(0, 240, 255, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+}
+.metric-label {
+  display: block;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--magenta);
+  margin-bottom: 8px;
+}
+.metric-value {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 26px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.metric-card p {
+  font-size: 13.5px;
+  color: var(--text-soft);
+}
+.formats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+.format-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.format-card h3 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 18px;
+}
+.format-card p {
+  font-size: 13.5px;
+  color: var(--text-soft);
+}
+
 /* YouTube Video Modal */
 .yt-modal {
   position: fixed;
@@ -1211,6 +1639,8 @@ h2 {
 @media (max-width: 960px) {
   .hero-grid,
   .about-grid,
+  .community-grid,
+  .clip-form-row,
   .platforms-featured,
   .platforms-secondary,
   .videos-editorial,

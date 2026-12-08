@@ -333,6 +333,295 @@ function switchSocialTab(target) {
 if (tabTikTok && tabInstagram) {
   tabTikTok.addEventListener('click', () => switchSocialTab('tiktok'));
   tabInstagram.addEventListener('click', () => switchSocialTab('instagram'));
-  // Carrega o widget oficial do TikTok automaticamente na aba inicial
   ensureTikTokScript();
 }
+
+// =====================================================================
+// FASE 1: STATUS AO VIVO EM TEMPO REAL (/api/twitch-status) + CONTAGEM
+// =====================================================================
+const liveAlertBar = document.getElementById('live-alert-bar');
+const liveAlertTitle = document.getElementById('live-alert-title');
+const liveAlertMeta = document.getElementById('live-alert-meta');
+const btnJumpLive = document.getElementById('btn-jump-live');
+const liveCountdownPill = document.getElementById('live-countdown-pill');
+const liveCountdownText = document.getElementById('live-countdown-text');
+
+let isCurrentlyLive = false;
+
+function updateNextLiveCountdown() {
+  if (isCurrentlyLive || !liveCountdownText) return;
+  // Próxima live prevista às 20:00 (Horário de Brasília)
+  const now = new Date();
+  const target = new Date(now);
+  target.setHours(20, 0, 0, 0);
+  if (now >= target) {
+    target.setDate(target.getDate() + 1);
+  }
+  const diff = Math.max(0, target - now);
+  const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+  const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+  const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+  liveCountdownText.textContent = `Próxima live prevista em ${h}h ${m}m ${s}s (20h BRT)`;
+}
+
+async function checkTwitchLiveStatus() {
+  if (window.location.protocol === 'file:') return;
+  try {
+    const res = await fetch('/api/twitch-status');
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.isLive) {
+      isCurrentlyLive = true;
+      if (liveAlertBar) liveAlertBar.classList.remove('hidden');
+      if (liveAlertTitle) liveAlertTitle.textContent = data.title || 'Luke In Game 18 está ao vivo!';
+      if (liveAlertMeta) {
+        const viewersStr = data.viewers ? ` • ${data.viewers} assistindo` : '';
+        liveAlertMeta.textContent = `${data.game || 'GTA VI'}${viewersStr}`;
+      }
+      if (liveCountdownPill && liveCountdownText) {
+        liveCountdownPill.classList.add('is-live');
+        liveCountdownText.textContent = `AO VIVO AGORA • ${data.game || 'GTA VI'}${data.viewers ? ` (${data.viewers} espectadores)` : ''}`;
+      }
+    }
+  } catch (err) {
+    console.warn('Status Twitch indisponível:', err);
+  }
+}
+
+if (btnJumpLive) {
+  btnJumpLive.addEventListener('click', () => {
+    loadTwitchPlayer();
+  });
+}
+
+updateNextLiveCountdown();
+setInterval(updateNextLiveCountdown, 1000);
+checkTwitchLiveStatus();
+
+// =====================================================================
+// FASE 1: DIÁRIO DE CAMPANHA & JOGOS ZERADOS
+// =====================================================================
+const CAMPAIGN_GAMES = [
+  {
+    title: 'GTA VI — Vice City',
+    genre: 'Mundo Aberto • Ação',
+    status: 'playing',
+    statusLabel: 'JOGANDO AGORA',
+    progress: 68,
+    rating: '★ 9.9/10',
+    note: 'Explorando cada canto de Vice City, missões principais e caos ao vivo na Twitch.',
+  },
+  {
+    title: 'Cyberpunk 2077: Phantom Liberty',
+    genre: 'RPG • Mundo Aberto • FPS',
+    status: 'done',
+    statusLabel: 'ZERADO ✓',
+    progress: 100,
+    rating: '★ 9.5/10',
+    note: 'Campanha completa + Dogtown concluídos em maratona com o chat.',
+  },
+  {
+    title: 'Red Dead Redemption 2',
+    genre: 'Mundo Aberto • Aventura',
+    status: 'done',
+    statusLabel: 'ZERADO ✓',
+    progress: 100,
+    rating: '★ 10/10',
+    note: 'Uma das melhores histórias já vividas no canal — VODs no YouTube.',
+  },
+  {
+    title: 'Forza Horizon — Edição Corrida',
+    genre: 'Corrida • Mundo Aberto',
+    status: 'queue',
+    statusLabel: 'ROTAÇÃO DO CANAL',
+    progress: 82,
+    rating: '★ 9.2/10',
+    note: 'Desafios de velocidade, carros modificados e resenha com os inscritos.',
+  },
+];
+
+const campaignGrid = document.getElementById('campaign-grid');
+if (campaignGrid) {
+  campaignGrid.innerHTML = CAMPAIGN_GAMES.map((g) => {
+    const cls = g.status === 'playing' ? 'status-playing' : g.status === 'done' ? 'status-done' : 'status-queue';
+    return `
+      <article class="campaign-card">
+        <div class="campaign-top">
+          <span class="campaign-status ${cls}">${g.statusLabel}</span>
+          <span class="campaign-rating">${g.rating}</span>
+        </div>
+        <div>
+          <h3>${g.title}</h3>
+          <p class="video-meta">${g.genre}</p>
+        </div>
+        <p class="campaign-note">${g.note}</p>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Progresso no Canal</span>
+            <strong>${g.progress}%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${g.progress}%"></div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+// =====================================================================
+// FASE 2: VOTAÇÃO DA PRÓXIMA MARATONA + HALL DE CLIPES
+// =====================================================================
+const POLL_STORAGE_KEY = 'luke18_poll_v1';
+const DEFAULT_POLL = {
+  userVote: null,
+  options: [
+    { id: 'gta100', title: 'GTA VI — Caça aos 100% em Vice City', genre: 'Mundo Aberto • Foco Principal', votes: 42 },
+    { id: 'elden', title: 'Elden Ring — Maratona RPG', genre: 'RPG • Mundo Aberto', votes: 24 },
+    { id: 'fps', title: 'Call of Duty / FPS Competitivo com o Chat', genre: 'FPS • Ação Frenética', votes: 19 },
+    { id: 'forza', title: 'Campeonato de Corrida com Inscritos', genre: 'Corrida • Comunidade', votes: 15 },
+  ],
+};
+
+function loadPollState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(POLL_STORAGE_KEY) || 'null');
+    if (saved && Array.isArray(saved.options)) return saved;
+  } catch (_) {}
+  return JSON.parse(JSON.stringify(DEFAULT_POLL));
+}
+
+function savePollState(state) {
+  try {
+    localStorage.setItem(POLL_STORAGE_KEY, JSON.stringify(state));
+  } catch (_) {}
+}
+
+let pollState = loadPollState();
+const pollOptionsEl = document.getElementById('poll-options');
+const pollTotalEl = document.getElementById('poll-total-votes');
+const pollStatusEl = document.getElementById('poll-status-text');
+const btnResetVote = document.getElementById('btn-reset-vote');
+
+function renderPoll() {
+  if (!pollOptionsEl) return;
+  const total = pollState.options.reduce((acc, o) => acc + o.votes, 0) || 1;
+
+  pollOptionsEl.innerHTML = pollState.options
+    .map((opt) => {
+      const pct = Math.round((opt.votes / total) * 100);
+      const isSelected = pollState.userVote === opt.id;
+      return `
+        <button class="poll-option ${isSelected ? 'selected' : ''}" data-opt-id="${opt.id}" type="button">
+          <span class="poll-bar-bg" style="width: ${pollState.userVote ? pct : 0}%"></span>
+          <span class="poll-option-content">
+            <span>
+              <span class="poll-option-title">${isSelected ? '✓ ' : ''}${opt.title}</span>
+              <span class="poll-option-genre">${opt.genre}</span>
+            </span>
+            <span class="poll-option-pct">${pollState.userVote ? `${pct}%` : 'Votar'}</span>
+          </span>
+        </button>
+      `;
+    })
+    .join('');
+
+  pollOptionsEl.querySelectorAll('.poll-option').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosenId = btn.dataset.optId;
+      if (pollState.userVote === chosenId) return;
+      if (pollState.userVote) {
+        const prev = pollState.options.find((o) => o.id === pollState.userVote);
+        if (prev && prev.votes > 0) prev.votes -= 1;
+      }
+      const next = pollState.options.find((o) => o.id === chosenId);
+      if (next) next.votes += 1;
+      pollState.userVote = chosenId;
+      savePollState(pollState);
+      renderPoll();
+    });
+  });
+
+  if (pollTotalEl) pollTotalEl.textContent = `${total} votos na enquete`;
+  if (pollStatusEl) {
+    pollStatusEl.textContent = pollState.userVote
+      ? 'Voto registrado! Compartilhe no chat da Twitch ou no Discord.'
+      : 'Clique na sua escolha abaixo para registrar seu voto.';
+  }
+  if (btnResetVote) btnResetVote.classList.toggle('hidden', !pollState.userVote);
+}
+
+if (btnResetVote) {
+  btnResetVote.addEventListener('click', () => {
+    if (pollState.userVote) {
+      const prev = pollState.options.find((o) => o.id === pollState.userVote);
+      if (prev && prev.votes > 0) prev.votes -= 1;
+      pollState.userVote = null;
+      savePollState(pollState);
+      renderPoll();
+    }
+  });
+}
+renderPoll();
+
+// Hall de Clipes + Formulário de Sugestão
+const CLIPS_STORAGE_KEY = 'luke18_clips_v1';
+const DEFAULT_CLIPS = [
+  { title: 'Vice City Baby — Melhores Momentos da Live', source: 'Twitch / YouTube', url: 'https://www.twitch.tv/lukeingame18/clips' },
+  { title: 'Cortes Insanos de GTA VI no TikTok', source: 'TikTok @lukeingame18', url: 'https://www.tiktok.com/@lukeingame18' },
+  { title: 'Reels em Destaque no Instagram', source: 'Instagram @lukeingame18', url: 'https://www.instagram.com/lukeingame18/reels/' },
+];
+
+function loadClips() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CLIPS_STORAGE_KEY) || 'null');
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch (_) {}
+  return [...DEFAULT_CLIPS];
+}
+
+let communityClips = loadClips();
+const clipsListEl = document.getElementById('clips-list');
+const clipForm = document.getElementById('clip-form');
+const clipTitleInput = document.getElementById('clip-title');
+const clipUrlInput = document.getElementById('clip-url');
+const clipFeedback = document.getElementById('clip-feedback');
+
+function renderClips() {
+  if (!clipsListEl) return;
+  clipsListEl.innerHTML = communityClips
+    .slice(0, 5)
+    .map(
+      (c) => `
+      <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="clip-item">
+        <div>
+          <strong>${c.title}</strong>
+          <span>${c.source}</span>
+        </div>
+        <span class="clip-go">Assistir ↗</span>
+      </a>
+    `
+    )
+    .join('');
+}
+
+if (clipForm) {
+  clipForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = clipTitleInput.value.trim();
+    const url = clipUrlInput.value.trim();
+    if (!title || !url) return;
+
+    communityClips.unshift({ title, source: 'Enviado pela Comunidade', url });
+    try {
+      localStorage.setItem(CLIPS_STORAGE_KEY, JSON.stringify(communityClips.slice(0, 8)));
+    } catch (_) {}
+    renderClips();
+    clipForm.reset();
+    if (clipFeedback) {
+      clipFeedback.textContent = 'Clipe adicionado ao Hall da Fama! Envie também no canal de clipes do Discord.';
+      clipFeedback.classList.remove('hidden');
+    }
+  });
+}
+renderClips();

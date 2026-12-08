@@ -17,6 +17,18 @@
   <div class="bg-glow bg-glow-pink" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-cyan" aria-hidden="true"></div>
 
+  <!-- Barra Dinâmica AO VIVO AGORA (exibida automaticamente quando /api/twitch-status detectar live ativa) -->
+  <div id="live-alert-bar" class="live-alert-bar hidden" role="status" aria-live="polite">
+    <div class="container live-alert-inner">
+      <div class="live-alert-info">
+        <span class="live-badge-pulse"><span class="live-dot"></span> AO VIVO AGORA</span>
+        <strong id="live-alert-title">Luke In Game 18 está ao vivo na Twitch!</strong>
+        <span id="live-alert-meta" class="live-alert-meta">GTA VI • Vice City</span>
+      </div>
+      <a href="#live" id="btn-jump-live" class="btn btn-twitch-sm">Assistir Agora →</a>
+    </div>
+  </div>
+
   <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
@@ -29,12 +41,13 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#live">Live Twitch</a>
+        <a href="#live">Live</a>
         <a href="#plataformas">Redes</a>
         <a href="#videos">Vídeos</a>
-        <a href="#reels">Reels &amp; TikTok</a>
-        <a href="#agenda">Agenda</a>
-        <a href="#sobre">Sobre</a>
+        <a href="#reels">Reels</a>
+        <a href="#campanha">Campanha</a>
+        <a href="#comunidade">Votação</a>
+        <a href="parcerias.html" class="nav-highlight">Setup &amp; Parcerias</a>
       </nav>
 
       <div class="nav-actions">
@@ -54,8 +67,9 @@
       <a href="#plataformas" class="mobile-link">Todas as Redes</a>
       <a href="#videos" class="mobile-link">Vídeos &amp; Shorts</a>
       <a href="#reels" class="mobile-link">Reels &amp; TikTok</a>
-      <a href="#agenda" class="mobile-link">Agenda &amp; Discord</a>
-      <a href="#sobre" class="mobile-link">Sobre o Canal</a>
+      <a href="#campanha" class="mobile-link">Diário de Campanha</a>
+      <a href="#comunidade" class="mobile-link">Votação &amp; Clipes</a>
+      <a href="parcerias.html" class="mobile-link mobile-link-highlight">Setup &amp; Parcerias ↗</a>
     </nav>
   </header>
 
@@ -120,6 +134,12 @@
           <div>
             <span class="eyebrow">TRANSMISSÃO AO VIVO &amp; REPLAY</span>
             <h2>Twitch — Canal Oficial</h2>
+            <div class="live-status-row" id="live-status-row">
+              <span class="countdown-pill" id="live-countdown-pill">
+                <span class="panel-dot dot-cyan"></span>
+                <span id="live-countdown-text">Próxima live prevista em breve...</span>
+              </span>
+            </div>
           </div>
           <div class="live-controls">
             <button id="btn-load-twitch" class="btn btn-outline" type="button">
@@ -344,6 +364,72 @@
             </div>
 
             <div id="ig-pinned-reels" class="pinned-reels-grid hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fase 1: Diário de Campanha & Jogos Zerados -->
+    <section id="campanha" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">DIÁRIO DE CAMPANHA • PROGRESSO AO VIVO</span>
+            <h2>Vice City &amp; Jogos do Canal</h2>
+          </div>
+          <span class="handle-chip">ATUALIZADO SEMANALMENTE</span>
+        </div>
+
+        <div class="campaign-grid" id="campaign-grid"></div>
+      </div>
+    </section>
+
+    <!-- Fase 2: Quartel-General da Comunidade (Votação + Hall de Clipes) -->
+    <section id="comunidade" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">QUARTEL-GENERAL DA COMUNIDADE</span>
+            <h2>Decida a Próxima Maratona &amp; Hall de Clipes</h2>
+          </div>
+          <a href="https://discord.com/invite/7CZgvGshtA" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Discutir no Discord ↗
+          </a>
+        </div>
+
+        <div class="community-grid">
+          <!-- Votação Interativa -->
+          <div class="poll-card">
+            <div class="poll-header">
+              <span class="eyebrow">ENQUETE AO VIVO</span>
+              <h3>Qual jogo de Mundo Aberto/RPG você quer na próxima maratona?</h3>
+              <p class="poll-sub" id="poll-status-text">Clique na sua escolha abaixo para registrar seu voto.</p>
+            </div>
+            <div class="poll-options" id="poll-options"></div>
+            <div class="poll-footer">
+              <span id="poll-total-votes">0 votos registrados</span>
+              <button id="btn-reset-vote" class="btn-link hidden" type="button">Trocar meu voto</button>
+            </div>
+          </div>
+
+          <!-- Hall de Clipes + Envio de Sugestão -->
+          <div class="clips-card">
+            <div class="poll-header">
+              <span class="eyebrow">HALL DA FAMA DA GALERA</span>
+              <h3>Melhores Clipes &amp; Sugestões</h3>
+              <p class="poll-sub">Viu uma jogada insana ou momento engraçado na live? Envie o link abaixo!</p>
+            </div>
+
+            <div class="clips-list" id="clips-list"></div>
+
+            <form id="clip-form" class="clip-form">
+              <input id="clip-title" type="text" placeholder="Título do momento (ex: Fuga épica em Vice City)" maxlength="70" required />
+              <div class="clip-form-row">
+                <input id="clip-url" type="url" placeholder="Link do clipe (Twitch, YouTube ou TikTok)" required />
+                <button type="submit" class="btn btn-primary">Enviar Clipe</button>
+              </div>
+              <p id="clip-feedback" class="clip-feedback hidden"></p>
+            </form>
           </div>
         </div>
       </div>
