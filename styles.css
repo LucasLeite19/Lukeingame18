@@ -29,8 +29,13 @@ body {
   color: var(--text-white);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
+}
+
+main {
+  position: relative;
+  z-index: 1;
 }
 
 /* Ambient Vice Night Glows */
@@ -148,9 +153,11 @@ body {
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 90;
+  z-index: 1000;
   isolation: isolate;
-  background: rgba(10, 10, 18, 0.92);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  background: rgba(10, 10, 18, 0.96);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(124, 58, 237, 0.26);
 }
@@ -1616,7 +1623,7 @@ h2 {
 .yt-modal {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 2000;
   display: grid;
   place-items: center;
   padding: 20px;
