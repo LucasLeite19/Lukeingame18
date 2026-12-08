@@ -6,6 +6,9 @@
 const CHANNEL_CONFIG = {
   twitchChannel: 'lukeingame18',
   youtubeChannelUrl: 'https://www.youtube.com/@LukeInGame18',
+  // Opcional: cole aqui URLs de Reels específicos do Instagram (ex: 'https://www.instagram.com/reel/CODIGO/')
+  // para exibi-los em cards individuais abaixo do perfil oficial do Instagram.
+  instagramReels: [],
   fallbackVideos: [
     {
       title: 'Vice City Baby — Explorando o Mapa de GTA VI',
@@ -270,3 +273,66 @@ filterBtns.forEach((btn) => {
 
 renderVideos('all');
 fetchLatestYouTubeVideos();
+
+// =====================================================================
+// SELETOR INTERATIVO: TIKTOK & INSTAGRAM REELS (EMBEDS OFICIAIS)
+// =====================================================================
+const tabTikTok = document.getElementById('tab-tiktok');
+const tabInstagram = document.getElementById('tab-instagram');
+const panelTikTok = document.getElementById('panel-tiktok');
+const panelInstagram = document.getElementById('panel-instagram');
+const igIframe = document.getElementById('ig-profile-iframe');
+const igPinnedGrid = document.getElementById('ig-pinned-reels');
+
+let tiktokScriptLoaded = false;
+let igLoaded = false;
+
+function ensureTikTokScript() {
+  if (tiktokScriptLoaded) return;
+  tiktokScriptLoaded = true;
+  const s = document.createElement('script');
+  s.src = 'https://www.tiktok.com/embed.js';
+  s.async = true;
+  document.body.appendChild(s);
+}
+
+function ensureInstagramLoaded() {
+  if (igLoaded) return;
+  igLoaded = true;
+  if (igIframe && igIframe.dataset.src && !igIframe.src) {
+    igIframe.src = igIframe.dataset.src;
+  }
+  if (igPinnedGrid && Array.isArray(CHANNEL_CONFIG.instagramReels) && CHANNEL_CONFIG.instagramReels.length > 0) {
+    igPinnedGrid.classList.remove('hidden');
+    igPinnedGrid.innerHTML = CHANNEL_CONFIG.instagramReels
+      .map((url) => {
+        const clean = url.replace(/\/+$/, '');
+        return `<div class="reel-embed-card"><iframe src="${clean}/embed/" loading="lazy" allowtransparency="true" title="Instagram Reel @lukeingame18"></iframe></div>`;
+      })
+      .join('');
+  }
+}
+
+function switchSocialTab(target) {
+  const isTikTok = target === 'tiktok';
+  tabTikTok.classList.toggle('active', isTikTok);
+  tabTikTok.setAttribute('aria-selected', String(isTikTok));
+  tabInstagram.classList.toggle('active', !isTikTok);
+  tabInstagram.setAttribute('aria-selected', String(!isTikTok));
+
+  panelTikTok.classList.toggle('hidden', !isTikTok);
+  panelInstagram.classList.toggle('hidden', isTikTok);
+
+  if (isTikTok) {
+    ensureTikTokScript();
+  } else {
+    ensureInstagramLoaded();
+  }
+}
+
+if (tabTikTok && tabInstagram) {
+  tabTikTok.addEventListener('click', () => switchSocialTab('tiktok'));
+  tabInstagram.addEventListener('click', () => switchSocialTab('instagram'));
+  // Carrega o widget oficial do TikTok automaticamente na aba inicial
+  ensureTikTokScript();
+}

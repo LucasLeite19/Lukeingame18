@@ -32,6 +32,7 @@
         <a href="#live">Live Twitch</a>
         <a href="#plataformas">Redes</a>
         <a href="#videos">Vídeos</a>
+        <a href="#reels">Reels &amp; TikTok</a>
         <a href="#agenda">Agenda</a>
         <a href="#sobre">Sobre</a>
       </nav>
@@ -52,6 +53,7 @@
       <a href="#live" class="mobile-link">Live Twitch</a>
       <a href="#plataformas" class="mobile-link">Todas as Redes</a>
       <a href="#videos" class="mobile-link">Vídeos &amp; Shorts</a>
+      <a href="#reels" class="mobile-link">Reels &amp; TikTok</a>
       <a href="#agenda" class="mobile-link">Agenda &amp; Discord</a>
       <a href="#sobre" class="mobile-link">Sobre o Canal</a>
     </nav>
@@ -269,6 +271,80 @@
           <a href="https://www.youtube.com/@LukeInGame18/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             Explorar Shorts ↗
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Interativa: TikTok & Instagram Reels (Seletor em 2 Botões) -->
+    <section id="reels" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">CORTES VERTICAIS &amp; REELS AO VIVO</span>
+            <h2>TikTok &amp; Instagram — Últimas Postagens</h2>
+          </div>
+
+          <div class="social-switcher" role="tablist" aria-label="Alternar entre TikTok e Instagram">
+            <button id="tab-tiktok" class="switch-btn switch-tiktok active" role="tab" aria-selected="true" aria-controls="panel-tiktok" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3V15.5A4.5 4.5 0 1 1 10 11.2"/><path d="M14 6.5C15.5 8.5 17.8 9.5 20 9.5"/></svg>
+              <span>TikTok</span>
+            </button>
+            <button id="tab-instagram" class="switch-btn switch-instagram" role="tab" aria-selected="false" aria-controls="panel-instagram" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <span>Instagram Reels</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="social-feed-stage">
+          <!-- Painel TikTok (Widget Oficial do Criador) -->
+          <div id="panel-tiktok" class="social-panel" role="tabpanel" aria-labelledby="tab-tiktok">
+            <div class="social-panel-bar">
+              <div class="panel-meta">
+                <span class="panel-dot dot-cyan"></span>
+                <strong>@lukeingame18 no TikTok</strong>
+                <span class="panel-sub">Feed oficial atualizado com os cortes mais recentes</span>
+              </div>
+              <a href="https://www.tiktok.com/@lukeingame18" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Abrir TikTok ↗
+              </a>
+            </div>
+
+            <div class="embed-shell embed-shell-tiktok" id="tiktok-embed-shell">
+              <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@lukeingame18" data-unique-id="lukeingame18" data-embed-type="creator" style="max-width: 780px; min-width: 288px;">
+                <section>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@lukeingame18?refer=creator_embed">@lukeingame18</a>
+                </section>
+              </blockquote>
+            </div>
+          </div>
+
+          <!-- Painel Instagram (Embed Oficial de Perfil + Reels Fixados) -->
+          <div id="panel-instagram" class="social-panel hidden" role="tabpanel" aria-labelledby="tab-instagram">
+            <div class="social-panel-bar">
+              <div class="panel-meta">
+                <span class="panel-dot dot-pink"></span>
+                <strong>@lukeingame18 no Instagram</strong>
+                <span class="panel-sub">Reels de GTA VI, bastidores do setup e destaques</span>
+              </div>
+              <a href="https://www.instagram.com/lukeingame18/reels/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Ver Reels no Instagram ↗
+              </a>
+            </div>
+
+            <div class="embed-shell embed-shell-ig" id="instagram-embed-shell">
+              <iframe
+                id="ig-profile-iframe"
+                data-src="https://www.instagram.com/lukeingame18/embed/"
+                title="Perfil e Reels do Instagram @lukeingame18"
+                loading="lazy"
+                allowtransparency="true"
+                scrolling="no">
+              </iframe>
+            </div>
+
+            <div id="ig-pinned-reels" class="pinned-reels-grid hidden"></div>
+          </div>
         </div>
       </div>
     </section>

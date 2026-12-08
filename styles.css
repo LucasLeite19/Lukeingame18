@@ -852,6 +852,141 @@ h2 {
   flex-wrap: wrap;
 }
 
+/* Interactive TikTok & Instagram Reels Section */
+.social-switcher {
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border);
+  gap: 6px;
+}
+.switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.switch-btn:hover {
+  color: #fff;
+}
+.switch-tiktok.active {
+  background: rgba(0, 240, 255, 0.16);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.24);
+}
+.switch-instagram.active {
+  background: rgba(255, 42, 133, 0.18);
+  border-color: var(--magenta);
+  color: #fff;
+  box-shadow: 0 0 22px rgba(255, 42, 133, 0.3);
+}
+.social-feed-stage {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+}
+.social-panel.hidden {
+  display: none;
+}
+.social-panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.25);
+}
+.panel-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.panel-meta strong {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 16px;
+  color: #fff;
+}
+.panel-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.panel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-cyan {
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.dot-pink {
+  background: var(--magenta);
+  box-shadow: 0 0 10px var(--magenta);
+}
+.embed-shell {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 460px;
+  border-radius: var(--radius-md);
+  background: rgba(7, 6, 14, 0.72);
+  border: 1px solid rgba(124, 58, 237, 0.22);
+  padding: 16px;
+  overflow: hidden;
+}
+.embed-shell-tiktok blockquote {
+  margin: 0 auto !important;
+  width: 100%;
+}
+.embed-shell-ig iframe {
+  width: 100%;
+  max-width: 780px;
+  height: 540px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+.pinned-reels-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+.pinned-reels-grid.hidden {
+  display: none;
+}
+.reel-embed-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #07060E;
+}
+.reel-embed-card iframe {
+  width: 100%;
+  height: 520px;
+  border: 0;
+  display: block;
+}
+
 /* Schedule & Community Banner */
 .schedule-banner {
   background: linear-gradient(135deg, rgba(24, 18, 58, 0.94) 0%, rgba(12, 10, 26, 0.96) 100%);
